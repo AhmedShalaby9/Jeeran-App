@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,6 +14,7 @@ import 'core/services/notification_service.dart';
 import 'core/storage/app_storage.dart';
 import 'core/utils/app_colors.dart';
 import 'core/utils/app_strings.dart';
+import 'core/utils/device_id.dart';
 import 'core/widgets/jv2.dart';
 import 'features/notifications/domain/repositories/notification_repository.dart';
 import 'features/splash/presentation/pages/splash_screen.dart';
@@ -77,16 +77,9 @@ Future<void> _registerFcmToken() async {
     return;
   }
   String deviceId;
-  String platform;
+  final platform = Platform.isAndroid ? 'android' : 'ios';
   try {
-    final info = DeviceInfoPlugin();
-    if (Platform.isAndroid) {
-      deviceId = (await info.androidInfo).id;
-      platform = 'android';
-    } else {
-      deviceId = (await info.iosInfo).identifierForVendor ?? '';
-      platform = 'ios';
-    }
+    deviceId = await DeviceId.get();
     debugPrint('[FCM reg] platform=$platform  deviceId=$deviceId');
   } catch (e, st) {
     debugPrint('[FCM reg] deviceInfo FAILED: $e — skipping');

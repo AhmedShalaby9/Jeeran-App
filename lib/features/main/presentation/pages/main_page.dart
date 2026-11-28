@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:ui' as ui;
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,6 +7,7 @@ import '../../../../core/di/injection_container.dart';
 import '../../../../core/services/app_settings_service.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/utils/app_colors.dart';
+import '../../../../core/utils/device_id.dart';
 import '../../../../core/widgets/double_back_exit.dart';
 import '../../../../core/widgets/jv2.dart';
 import '../../../ai_chat/ask/ask_view.dart';
@@ -469,13 +468,7 @@ class _TabItem extends StatelessWidget {
 
 Future<void> unregisterFcmTokenOnLogout() async {
   try {
-    final info = DeviceInfoPlugin();
-    final String deviceId;
-    if (Platform.isAndroid) {
-      deviceId = (await info.androidInfo).id;
-    } else {
-      deviceId = (await info.iosInfo).identifierForVendor ?? '';
-    }
+    final deviceId = await DeviceId.get();
     if (deviceId.isNotEmpty) {
       await sl<NotificationRepository>().unregisterFcmToken(deviceId);
     }

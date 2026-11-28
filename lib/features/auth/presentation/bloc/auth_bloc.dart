@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/services/app_settings_service.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/utils/app_strings.dart';
+import '../../../../core/utils/device_id.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
@@ -42,12 +42,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final platform = Platform.isAndroid ? 'android' : 'ios';
     String? deviceId;
     try {
-      final info = DeviceInfoPlugin();
-      if (Platform.isAndroid) {
-        deviceId = (await info.androidInfo).id;
-      } else {
-        deviceId = (await info.iosInfo).identifierForVendor;
-      }
+      deviceId = await DeviceId.get();
     } catch (_) {}
 
     final result = await repository.login(
@@ -120,10 +115,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final platform = Platform.isAndroid ? 'android' : 'ios';
     String? deviceId;
     try {
-      final info = DeviceInfoPlugin();
-      deviceId = Platform.isAndroid
-          ? (await info.androidInfo).id
-          : (await info.iosInfo).identifierForVendor;
+      deviceId = await DeviceId.get();
     } catch (_) {}
     final result = await repository.verifyOtpRest(
       _sessionInfo!,
@@ -152,10 +144,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final platform = Platform.isAndroid ? 'android' : 'ios';
     String? deviceId;
     try {
-      final info = DeviceInfoPlugin();
-      deviceId = Platform.isAndroid
-          ? (await info.androidInfo).id
-          : (await info.iosInfo).identifierForVendor;
+      deviceId = await DeviceId.get();
     } catch (_) {}
     final result = await repository.socialLogin(
       event.provider,

@@ -10,6 +10,7 @@ class AppStorage {
   static const String _keyUserType = 'user_type';
   static const String _keyLanguage = 'language';
   static const String _keyLastFcmToken = 'last_fcm_token';
+  static const String _keyInstallDeviceId = 'install_device_id';
 
   static Future<void> init() async {
     await Hive.initFlutter();
@@ -93,6 +94,13 @@ class AppStorage {
   static String? get lastFcmToken => _box.get(_keyLastFcmToken) as String?;
   static Future<void> saveLastFcmToken(String token) =>
       _box.put(_keyLastFcmToken, token);
+
+  // Android install id (see core/utils/device_id.dart) — generated once, kept for as
+  // long as the app stays installed. Resets on uninstall, same as identifierForVendor on iOS.
+  static String? get installDeviceId =>
+      _box.get(_keyInstallDeviceId) as String?;
+  static Future<void> setInstallDeviceId(String id) =>
+      _box.put(_keyInstallDeviceId, id);
 
   // AI Ad guide video
   static const String _keyAiAdGuideViewed = 'ai_ad_guide_viewed';
