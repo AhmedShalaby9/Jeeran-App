@@ -36,11 +36,13 @@ List<ChecklistRow> checklistRows(
       'listing.f_type'.tr(),
       d.type == null ? null : '${'listing.t_${d.type}'.tr()} · ${sale()}',
     ),
-    ChecklistRow(
-      'sale_type',
-      'listing.f_sale_type'.tr(),
-      'prop.sale_${d.effectiveListingType(admin: admin)}'.tr(),
-    ),
+    // "Resale" is about who's selling a sale — meaningless (and confusing) on a rental listing.
+    if (d.status == 'for_sale')
+      ChecklistRow(
+        'sale_type',
+        'listing.f_sale_type'.tr(),
+        'prop.sale_${d.effectiveListingType(admin: admin)}'.tr(),
+      ),
     ChecklistRow(
       'compound',
       'listing.f_compound'.tr(),
