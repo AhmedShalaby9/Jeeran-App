@@ -20,4 +20,19 @@ class ContactCall {
     if (uri == null) return false;
     return launchUrl(uri);
   }
+
+  /// `wa.me` link for [number], optionally pre-filled with [text].
+  static Uri? whatsappUri({String? text}) {
+    final raw = number;
+    if (raw == null) return null;
+    final digits = raw.replaceAll(RegExp(r'[^\d]'), '');
+    if (digits.isEmpty) return null;
+    return Uri.parse('https://wa.me/$digits${text == null ? '' : '?text=${Uri.encodeComponent(text)}'}');
+  }
+
+  static Future<bool> whatsapp({String? text}) async {
+    final uri = whatsappUri(text: text);
+    if (uri == null) return false;
+    return launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
 }

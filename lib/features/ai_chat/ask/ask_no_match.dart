@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../core/di/injection_container.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_endpoints.dart';
+import '../../../core/services/contact_call.dart';
 import '../../../core/storage/app_storage.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/widgets/jv2.dart';
@@ -162,7 +164,69 @@ class _AskNoMatchCardState extends State<AskNoMatchCard> {
               ],
             ),
           ],
+          if (ContactCall.number != null) ...[
+            const SizedBox(height: 12),
+            Text('concierge.nm_or_contact'.tr(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: JV2.inkSub)),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: _ContactButton(
+                    key: const Key('ask-no-match-call'),
+                    icon: Icons.call_rounded,
+                    label: 'concierge.nm_call'.tr(),
+                    onTap: () => ContactCall.dial(),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _ContactButton(
+                    key: const Key('ask-no-match-whatsapp'),
+                    icon: FontAwesomeIcons.whatsapp,
+                    label: 'concierge.nm_whatsapp'.tr(),
+                    onTap: () => ContactCall.whatsapp(text: widget.data.text),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+/// Compact outlined icon button used for the Call/WhatsApp pair — a human to talk to right away.
+class _ContactButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  const _ContactButton({super.key, required this.icon, required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(11),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(11),
+        onTap: onTap,
+        child: Container(
+          height: 40,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(color: JV2.line),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 15, color: JV2.gold),
+              const SizedBox(width: 7),
+              Text(label, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: JV2.ink)),
+            ],
+          ),
+        ),
       ),
     );
   }

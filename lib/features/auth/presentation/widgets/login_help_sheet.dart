@@ -22,16 +22,7 @@ Future<void> showLoginHelpSheet(BuildContext context) {
   );
 }
 
-Future<void> _openWhatsapp({String? text}) async {
-  final raw = ContactCall.number;
-  if (raw == null) return;
-  final digits = raw.replaceAll(RegExp(r'[^\d]'), '');
-  if (digits.isEmpty) return;
-  final uri = Uri.parse(
-    'https://wa.me/$digits${text == null ? '' : '?text=${Uri.encodeComponent(text)}'}',
-  );
-  await launchUrl(uri, mode: LaunchMode.externalApplication);
-}
+Future<void> _openWhatsapp({String? text}) => ContactCall.whatsapp(text: text);
 
 Future<void> _openEmail() => launchUrl(Uri(scheme: 'mailto', path: _supportEmail));
 
