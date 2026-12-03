@@ -232,13 +232,21 @@ class _ProfilePageState extends State<ProfilePage> {
       if (p.city != null) p.city!,
       if (since != null) 'profile.since'.tr(args: [since]),
     ].join(' · ');
-    final rows = <(String, String, bool)>[
-      if (p.phone != null) ('profile.phone'.tr(), p.phone!, true),
-      if (p.email != null) ('profile.email'.tr(), p.email!, false),
+    final rows = <(String, String, bool, VoidCallback?)>[
+      if (p.email != null) ('profile.email'.tr(), p.email!, false, null),
+      p.phone != null
+          ? ('profile.phone'.tr(), p.phone!, p.phoneVerified, null)
+          : (
+              'profile.phone'.tr(),
+              'profile.phone_empty_hint'.tr(),
+              false,
+              () => _edit(),
+            ),
       (
         'profile.language'.tr(),
         context.locale.languageCode == 'ar' ? 'العربية' : 'English',
         false,
+        null,
       ),
     ];
     return ListView(
@@ -373,44 +381,58 @@ class _ProfilePageState extends State<ProfilePage> {
           child: Column(
             children: [
               for (final (i, r) in rows.indexed)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    border: i == 0
-                        ? null
-                        : const Border(top: BorderSide(color: JV2.line)),
-                  ),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 90,
-                        child: Text(
-                          r.$1,
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            color: JV2.inkSub,
+                InkWell(
+                  onTap: r.$4,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
+                    decoration: BoxDecoration(
+                      border: i == 0
+                          ? null
+                          : const Border(top: BorderSide(color: JV2.line)),
+                    ),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 90,
+                          child: Text(
+                            r.$1,
+                            style: const TextStyle(
+                              fontSize: 12.5,
+                              color: JV2.inkSub,
+                            ),
                           ),
                         ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          r.$2,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textDirection: ui.TextDirection.ltr,
-                          textAlign: TextAlign.start,
-                          style: const TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w600,
-                            color: JV2.ink,
+                        Expanded(
+                          child: Text(
+                            r.$2,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textDirection: r.$4 != null
+                                ? null
+                                : ui.TextDirection.ltr,
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              fontStyle: r.$4 != null
+                                  ? FontStyle.italic
+                                  : FontStyle.normal,
+                              color: r.$4 != null ? JV2.inkMute : JV2.ink,
+                            ),
                           ),
                         ),
-                      ),
-                      if (r.$3) const VerifiedTick(),
-                    ],
+                        if (r.$3) const VerifiedTick(),
+                        if (r.$4 != null)
+                          const Icon(
+                            Icons.chevron_right_rounded,
+                            size: 18,
+                            color: JV2.inkMute,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
             ],

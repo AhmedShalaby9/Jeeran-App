@@ -11,6 +11,7 @@ class ProfileData {
   final String userType; // buyer | seller | admin | super_admin
   final bool sellerVerified;
   final bool isSocialLogin;
+  final bool phoneVerified;
   final DateTime? since;
   final int? liveListings;
 
@@ -26,6 +27,7 @@ class ProfileData {
     this.bio,
     this.sellerVerified = false,
     this.isSocialLogin = false,
+    this.phoneVerified = false,
     this.since,
     this.liveListings,
   });
@@ -37,7 +39,10 @@ class ProfileData {
     name: _s(j['name']) ?? '',
     userType: _s(j['user_type']) ?? 'customer',
     email: _s(j['email']),
-    phone: _s(j['phone']),
+    // contact_phone is the number to show/call: the sign-in phone if there is one,
+    // else the one added from the profile (j['phone'] alone is null for every
+    // social-login account, since phone login is disabled app-wide).
+    phone: _s(j['contact_phone']),
     picture: _s(j['profile_picture']),
     city: _s(j['city']),
     language: _s(j['preferred_language']),
@@ -45,6 +50,7 @@ class ProfileData {
     bio: _s(j['bio']),
     sellerVerified: j['seller_verified'] == true,
     isSocialLogin: j['is_social_login'] == true,
+    phoneVerified: j['phone_verified'] == true,
     since: DateTime.tryParse(_s(j['member_since']) ?? '')?.toLocal(),
     liveListings: (j['live_listings'] as num?)?.toInt(),
   );
@@ -61,6 +67,16 @@ class ProfileApi {
 
   Future<ProfileData> save(Map<String, dynamic> body) async {
     final res = await client.putWithHeaders('/me/profile', data: body);
+    return ProfileData.fromJson(res.data['data'] as Map<String, dynamic>);
+  }
+
+  /// Sets the contact number for a social-login account (no sign-in phone of its own).
+  /// `/me/profile` never touches phone — this is the one endpoint that can set it.
+  Future<ProfileData> setContactPhone(String phone) async {
+    final res = await client.putWithHeaders(
+      '/me/contact-phone',
+      data: {'phone': phone},
+    );
     return ProfileData.fromJson(res.data['data'] as Map<String, dynamic>);
   }
 

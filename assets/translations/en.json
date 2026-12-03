@@ -725,6 +725,7 @@
     "personal_info": "Personal Information",
     "details": "Details",
     "complete_hint": "Complete your profile for a better experience",
+    "phone_empty_hint": "Update your phone number for better experience",
     "save": "Save Changes",
     "saved": "Profile updated successfully",
     "verified": "Verified",

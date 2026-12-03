@@ -106,13 +106,18 @@ class _EditProfilePageState extends State<EditProfilePage> {
       _errorMessage = null;
     });
     try {
+      final phone = _phone.text.trim();
+      // /me/profile never touches phone; a social-login account's own number goes
+      // through its dedicated endpoint so the backend can validate and normalize it.
+      if (_p.isSocialLogin && phone.isNotEmpty && phone != (_p.phone ?? '')) {
+        await widget.api.setContactPhone(phone);
+      }
       final saved = await widget.api.save({
         'name': _name.text.trim(),
         'city': _city.text.trim(),
         'profile_picture': _picture ?? '',
         'preferred_language': _lang,
         'email': _email.text.trim(),
-        if (_p.isSocialLogin) 'phone_number': _phone.text.trim(),
         if (_p.isCustomer) ...{
           'company_name': _company.text.trim(),
           'bio': _bio.text.trim(),
