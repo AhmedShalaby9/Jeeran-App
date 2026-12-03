@@ -748,6 +748,7 @@
     "mobile_hint": "Used to sign in and for buyers you reply to. Contact us to change it.",
     "mobile_hint_social": "Add your phone number so buyers can reach you.",
     "email_hint": "Used for receipts and updates. Leave empty if you don't want to share one.",
+    "email_hint_social": "Tied to your Google/Apple sign-in and can't be changed here.",
     "email_invalid": "Enter a valid email address.",
     "seller_profile": "Seller profile",
     "company": "Company or brokerage",

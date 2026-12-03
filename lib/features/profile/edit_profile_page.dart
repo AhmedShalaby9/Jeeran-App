@@ -118,7 +118,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
         'city': _city.text.trim(),
         'profile_picture': _picture ?? '',
         'preferred_language': _lang,
-        'email': _email.text.trim(),
+        // Google/Apple owns a social-login account's email — the backend rejects the
+        // request outright if this key is present at all, even unchanged, which was
+        // blocking every save (phone included) for every current account.
+        if (!_p.isSocialLogin) 'email': _email.text.trim(),
         if (_p.isCustomer) ...{
           'company_name': _company.text.trim(),
           'bio': _bio.text.trim(),
@@ -253,7 +256,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   _email,
                   key: 'f-email',
                   ltr: true,
-                  hint: 'profile.email_hint'.tr(),
+                  readOnly: _p.isSocialLogin,
+                  hint: _p.isSocialLogin
+                      ? 'profile.email_hint_social'.tr()
+                      : 'profile.email_hint'.tr(),
                 ),
                 if (!_emailOk) ...[
                   const SizedBox(height: 7),
