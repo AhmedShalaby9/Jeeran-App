@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -439,7 +437,7 @@ class PhotoBackButton extends StatelessWidget {
           boxShadow: JV2.shadowMd,
         ),
         child: Icon(
-          Directionality.of(context) == ui.TextDirection.rtl
+          context.locale.languageCode == 'ar'
               ? Icons.chevron_right_rounded
               : Icons.chevron_left_rounded,
           size: 24,
