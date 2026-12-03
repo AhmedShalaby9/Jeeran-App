@@ -123,7 +123,12 @@ class _ProfilePageState extends State<ProfilePage> {
         builder: (_) => EditProfilePage(profile: p, api: _api),
       ),
     );
-    if (saved != null && mounted) setState(() => _p = saved);
+    if (saved != null && mounted) {
+      setState(() => _p = saved);
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('profile.saved'.tr())));
+    }
   }
 
   @override

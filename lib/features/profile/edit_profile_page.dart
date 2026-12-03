@@ -101,6 +101,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   Future<void> _save() async {
+    FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
       _errorMessage = null;
@@ -240,6 +241,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   _phone,
                   key: 'f-phone',
                   readOnly: !_p.isSocialLogin,
+                  ltr: true,
                   trailing: !_p.isSocialLogin && _p.phone != null ? const VerifiedTick() : null,
                   hint: _p.isSocialLogin
                       ? 'profile.mobile_hint_social'.tr()
@@ -515,12 +517,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
         ),
         if (hint != null) ...[
           const SizedBox(height: 7),
-          Text(
-            hint,
-            style: const TextStyle(
-              fontSize: 11.5,
-              height: 1.45,
-              color: JV2.inkSub,
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              hint,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 11.5,
+                height: 1.45,
+                color: JV2.inkSub,
+              ),
             ),
           ),
         ],
