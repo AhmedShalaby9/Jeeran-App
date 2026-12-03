@@ -1,5 +1,3 @@
-import 'dart:ui' as ui show TextDirection;
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -335,7 +333,6 @@ class JV2BackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isRtl = Directionality.of(context) == ui.TextDirection.rtl;
     return Material(
       color: const Color(0x090B2A4A), // .035
       shape: RoundedRectangleBorder(
@@ -345,11 +342,12 @@ class JV2BackButton extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onPressed ?? () => Navigator.maybePop(context),
-        child: SizedBox(
+        child: const SizedBox(
           width: 40,
           height: 40,
           child: Icon(
-            isRtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
+            // matchTextDirection on this icon already mirrors it for RTL.
+            Icons.chevron_left_rounded,
             size: 22,
             color: JV2.ink,
           ),

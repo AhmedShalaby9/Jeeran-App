@@ -10,7 +10,7 @@ import '../../core/error/exceptions.dart';
 import '../../core/network/api_client.dart';
 import '../../core/storage/app_storage.dart';
 import '../../core/widgets/jv2.dart';
-import '../explore/presentation/widgets/explore_widgets.dart' show Photo, isRtl;
+import '../explore/presentation/widgets/explore_widgets.dart' show Photo;
 import '../properties/presentation/pages/my_properties_page.dart';
 import '../voice/voice_api.dart';
 import '../voice/voice_services.dart';
@@ -857,10 +857,9 @@ class _ListingFlowState extends State<ListingFlow> {
                       ),
                     ),
                   ),
-                  Icon(
-                    isRtl(context)
-                        ? Icons.chevron_left_rounded
-                        : Icons.chevron_right_rounded,
+                  const Icon(
+                    // matchTextDirection on this icon already mirrors it for RTL.
+                    Icons.chevron_right_rounded,
                     color: JV2.inkSub,
                   ),
                 ],
@@ -989,10 +988,9 @@ class _ListingFlowState extends State<ListingFlow> {
                     ],
                   ),
                 ),
-                Icon(
-                  isRtl(context)
-                      ? Icons.chevron_left_rounded
-                      : Icons.chevron_right_rounded,
+                const Icon(
+                  // matchTextDirection on this icon already mirrors it for RTL.
+                  Icons.chevron_right_rounded,
                   color: JV2.inkSub,
                 ),
               ],

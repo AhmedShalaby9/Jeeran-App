@@ -100,9 +100,7 @@ class SearchQueryBar extends StatelessWidget {
         children: [
           if (showBack) ...[
             _SquareButton(
-              icon: isRtl(context)
-                  ? Icons.chevron_right_rounded
-                  : Icons.chevron_left_rounded,
+              icon: Icons.chevron_left_rounded, // matchTextDirection mirrors this for RTL
               onTap: onBack,
             ),
             const SizedBox(width: 10),
@@ -206,9 +204,7 @@ class SearchSubHeader extends StatelessWidget {
       child: Row(
         children: [
           _SquareButton(
-            icon: isRtl(context)
-                ? Icons.chevron_right_rounded
-                : Icons.chevron_left_rounded,
+            icon: Icons.chevron_left_rounded, // matchTextDirection mirrors this for RTL
             onTap: () => Navigator.maybePop(context),
           ),
           const SizedBox(width: 12),

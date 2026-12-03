@@ -57,7 +57,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final isLast = _currentPage == _slides.length - 1;
-    final isRtl = Directionality.of(context) == ui.TextDirection.rtl;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
@@ -145,10 +144,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 : 'onboarding.next'.tr(),
                           ),
                           const SizedBox(width: 8),
-                          Icon(
-                            isRtl
-                                ? Icons.chevron_left_rounded
-                                : Icons.chevron_right_rounded,
+                          const Icon(
+                            // matchTextDirection on this icon already mirrors it for RTL.
+                            Icons.chevron_right_rounded,
                             size: 20,
                           ),
                         ],

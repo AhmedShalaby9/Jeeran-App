@@ -69,9 +69,8 @@ class AskHeader extends StatelessWidget {
           if (showBack) ...[
             _btn(
               context,
-              isRtl(context)
-                  ? Icons.chevron_right_rounded
-                  : Icons.chevron_left_rounded,
+              // matchTextDirection on this icon already mirrors it for RTL.
+              Icons.chevron_left_rounded,
               'concierge.back'.tr(),
               () => Navigator.maybePop(context),
             ),
@@ -286,9 +285,8 @@ class AskComposer extends StatelessWidget {
             ],
             _roundBtn(
               key: const Key('ask-send'),
-              icon: isRtl(context)
-                  ? Icons.arrow_back_rounded
-                  : Icons.arrow_forward_rounded,
+              // matchTextDirection on this icon already mirrors it for RTL.
+              icon: Icons.arrow_forward_rounded,
               onTap: disabled || transcribing
                   ? null
                   : () => onSend(controller.text),
@@ -1028,7 +1026,6 @@ class AskPlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ar = context.locale.languageCode == 'ar';
     final price = double.tryParse('${ref.property['price'] ?? ''}');
     final title = _pick(context, ref.property, 'title');
     final images = ref.property['images'];
@@ -1098,8 +1095,9 @@ class AskPlanCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(
-                  ar ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                const Icon(
+                  // matchTextDirection on this icon already mirrors it for RTL.
+                  Icons.chevron_right_rounded,
                   size: 18,
                   color: JV2.inkMute,
                 ),

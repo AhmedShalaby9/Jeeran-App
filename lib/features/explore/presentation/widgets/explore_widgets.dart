@@ -18,14 +18,16 @@ bool isArabic(BuildContext context) => context.locale.languageCode == 'ar';
 bool isRtl(BuildContext context) =>
     Directionality.of(context) == ui.TextDirection.rtl;
 
-IconData chevronIcon(BuildContext context) =>
-    isRtl(context) ? Icons.chevron_left_rounded : Icons.chevron_right_rounded;
+// Every chevron/arrow Material icon ships with `matchTextDirection: true`, so
+// Flutter's Icon widget already mirrors it horizontally on its own whenever the
+// ambient Directionality is RTL — no ternary needed, and picking a different
+// icon per direction double-flips it back to the wrong way. Always use the
+// LTR-correct glyph; Arabic gets the mirror for free.
+IconData chevronIcon(BuildContext context) => Icons.chevron_right_rounded;
 
-/// A "go back" icon that points the reading-backward direction: left in
-/// English, right in Arabic — not a fixed glyph.
-IconData backArrowIcon(BuildContext context) => isRtl(context)
-    ? Icons.arrow_forward_ios_rounded
-    : Icons.arrow_back_ios_new_rounded;
+/// A "go back" icon. Fixed glyph — see the note on [chevronIcon] for why.
+IconData backArrowIcon(BuildContext context) =>
+    Icons.arrow_back_ios_new_rounded;
 
 /// Network image with the design's soft placeholder gradient behind it.
 class Photo extends StatelessWidget {

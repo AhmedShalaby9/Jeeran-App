@@ -1,5 +1,3 @@
-import 'dart:ui' as ui show TextDirection;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -297,11 +295,8 @@ class _LoginPhoneFormState extends State<LoginPhoneForm> {
                   children: [
                     Text('auth.send_code'.tr()),
                     const SizedBox(width: 8),
-                    Icon(
-                      Directionality.of(context) == ui.TextDirection.rtl
-                          ? Icons.chevron_left_rounded
-                          : Icons.chevron_right_rounded,
-                    ),
+                    // matchTextDirection on this icon already mirrors it for RTL.
+                    const Icon(Icons.chevron_right_rounded),
                   ],
                 ),
         ),

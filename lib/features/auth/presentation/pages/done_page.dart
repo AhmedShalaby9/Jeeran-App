@@ -256,11 +256,8 @@ class _DoneViewState extends State<_DoneView> with TickerProviderStateMixin {
                         children: [
                           Text('done.start'.tr()),
                           const SizedBox(width: 8),
-                          Icon(
-                            Directionality.of(context) == ui.TextDirection.rtl
-                                ? Icons.chevron_left_rounded
-                                : Icons.chevron_right_rounded,
-                          ),
+                          // matchTextDirection on this icon already mirrors it for RTL.
+                          const Icon(Icons.chevron_right_rounded),
                         ],
                       ),
                     ),

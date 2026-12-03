@@ -6,10 +6,8 @@ import 'package:flutter/material.dart';
 import '../../../core/di/injection_container.dart';
 import '../../../core/error/exceptions.dart';
 import '../../../core/network/api_client.dart';
-import '../../../core/storage/app_storage.dart';
 import '../../../core/widgets/jv2.dart';
 import '../../compounds/presentation/pages/compound_page.dart';
-import '../../explore/presentation/widgets/explore_widgets.dart' show isRtl;
 import '../../news/v2/news_list_page.dart';
 import '../../properties/data/models/property_model.dart';
 import '../../properties/presentation/pages/property_details_page.dart';
@@ -420,10 +418,9 @@ class _AskViewState extends State<AskView> {
                         ),
                       ),
                     ),
-                    Icon(
-                      isRtl(context)
-                          ? Icons.chevron_left_rounded
-                          : Icons.chevron_right_rounded,
+                    const Icon(
+                      // matchTextDirection on this icon already mirrors it for RTL.
+                      Icons.chevron_right_rounded,
                       size: 17,
                       color: JV2.inkSub,
                     ),

@@ -299,10 +299,9 @@ class _AllCompoundsPageState extends State<AllCompoundsPage> {
                   ],
                 ),
               ),
-              Icon(
-                isArabic(context)
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+              const Icon(
+                // matchTextDirection on this icon already mirrors it for RTL.
+                Icons.chevron_right_rounded,
                 size: 18,
                 color: JV2.inkMute,
               ),

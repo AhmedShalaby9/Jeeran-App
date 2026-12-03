@@ -1,5 +1,3 @@
-import 'dart:ui' as ui show TextDirection;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -440,11 +438,9 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
                                       ),
                                       const SizedBox(width: 8),
                                       Icon(
+                                        // matchTextDirection on this icon already mirrors it for RTL.
                                         _step == 1
-                                            ? (Directionality.of(context) ==
-                                                      ui.TextDirection.rtl
-                                                  ? Icons.chevron_left_rounded
-                                                  : Icons.chevron_right_rounded)
+                                            ? Icons.chevron_right_rounded
                                             : Icons.check_rounded,
                                       ),
                                     ],

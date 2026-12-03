@@ -203,10 +203,9 @@ class PropGallery extends StatelessWidget {
             child: Row(
               children: [
                 _glass(
-                  Icon(
-                    isRtl(context)
-                        ? Icons.chevron_right_rounded
-                        : Icons.chevron_left_rounded,
+                  const Icon(
+                    // matchTextDirection on this icon already mirrors it for RTL.
+                    Icons.chevron_left_rounded,
                     size: 24,
                     color: JV2.ink,
                   ),

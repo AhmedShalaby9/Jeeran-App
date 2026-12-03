@@ -436,10 +436,10 @@ class PhotoBackButton extends StatelessWidget {
           color: Colors.white,
           boxShadow: JV2.shadowMd,
         ),
-        child: Icon(
-          context.locale.languageCode == 'ar'
-              ? Icons.chevron_right_rounded
-              : Icons.chevron_left_rounded,
+        child: const Icon(
+          // matchTextDirection on this icon already mirrors it for RTL — picking a
+          // different icon per language double-flips it back to the wrong way.
+          Icons.chevron_left_rounded,
           size: 24,
           color: JV2.ink,
         ),

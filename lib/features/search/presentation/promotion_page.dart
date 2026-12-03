@@ -377,10 +377,9 @@ class _PromotionPageState extends State<PromotionPage> {
                   color: const Color(0xE6FFFFFF),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(
-                  isArabic(context)
-                      ? Icons.chevron_right_rounded
-                      : Icons.chevron_left_rounded,
+                child: const Icon(
+                  // matchTextDirection on this icon already mirrors it for RTL.
+                  Icons.chevron_left_rounded,
                   size: 24,
                   color: JV2.ink,
                 ),

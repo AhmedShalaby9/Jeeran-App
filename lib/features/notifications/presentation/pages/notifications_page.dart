@@ -201,10 +201,9 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     borderRadius: BorderRadius.circular(13),
                     border: Border.all(color: JV2.line),
                   ),
-                  child: Icon(
-                    isRtl(context)
-                        ? Icons.chevron_right_rounded
-                        : Icons.chevron_left_rounded,
+                  child: const Icon(
+                    // matchTextDirection on this icon already mirrors it for RTL.
+                    Icons.chevron_left_rounded,
                     size: 22,
                     color: JV2.ink,
                   ),
