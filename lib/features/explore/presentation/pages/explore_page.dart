@@ -25,6 +25,7 @@ import '../bloc/explore_cubit.dart';
 import '../widgets/explore_banners.dart';
 import '../widgets/explore_cards.dart';
 import '../widgets/explore_widgets.dart';
+import '../widgets/home_popup.dart';
 
 /// Explore — the v2 home. Everything comes from one `GET /home` call.
 class ExplorePage extends StatelessWidget {
@@ -56,6 +57,12 @@ class _ExploreViewState extends State<_ExploreView> {
   void initState() {
     super.initState();
     ExplorePage.scrollToTop.addListener(_toTop);
+    final html = AppSettingsService.instance.homePopupHtml;
+    if (html != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) HomePopup.maybeShow(context, html);
+      });
+    }
   }
 
   @override

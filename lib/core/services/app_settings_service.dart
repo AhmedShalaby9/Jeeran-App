@@ -33,6 +33,10 @@ class AppSettings {
   /// Remote kill switch for the HTTP inspector (Alice) — set in the dashboard, not the build.
   final bool networkInspectorEnabled;
 
+  /// An admin-authored HTML announcement shown over the Home tab, once per app session.
+  final String? homePopupHtml;
+  final bool homePopupVisible;
+
   const AppSettings({
     this.minVersionIos,
     this.minVersionAndroid,
@@ -58,6 +62,8 @@ class AppSettings {
     this.mapboxToken,
     this.otpTestMode = false,
     this.networkInspectorEnabled = false,
+    this.homePopupHtml,
+    this.homePopupVisible = false,
   });
 
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
@@ -85,6 +91,8 @@ class AppSettings {
         mapboxToken: json['mapbox_token'] as String?,
         otpTestMode: json['otp_test_mode'] == true,
         networkInspectorEnabled: json['network_inspector_enabled'] == true,
+        homePopupHtml: json['home_popup_html'] as String?,
+        homePopupVisible: json['home_popup_visible'] == true,
       );
 }
 
@@ -112,6 +120,14 @@ class AppSettingsService {
   bool get otpTestMode => settings?.otpTestMode ?? false;
 
   bool get networkInspectorEnabled => settings?.networkInspectorEnabled ?? false;
+
+  /// The Home popup's HTML, or null while it's off or empty — nothing to show either way.
+  String? get homePopupHtml {
+    final s = settings;
+    if (s == null || !s.homePopupVisible) return null;
+    final html = s.homePopupHtml?.trim();
+    return (html == null || html.isEmpty) ? null : html;
+  }
 
   /// The token the map screens use: only what the server sends (empty until the settings have loaded).
   /// It is never kept in the app's code, its files or its build settings.
