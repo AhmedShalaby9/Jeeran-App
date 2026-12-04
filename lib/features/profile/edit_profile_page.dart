@@ -34,6 +34,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   );
   late final _bio = TextEditingController(text: widget.profile.bio ?? '');
   late String _lang;
+  bool _langReady = false;
   String? _picture;
   bool _busy = false, _dirty = false, _uploading = false;
   String? _errorMessage;
@@ -46,14 +47,25 @@ class _EditProfilePageState extends State<EditProfilePage> {
   void initState() {
     super.initState();
     _picture = _p.picture;
-    // The app's currently active language, not the account's stored preference —
-    // those can disagree (e.g. switched devices, or it was never set), and _save()
-    // only needs the full app-rebuild flow when the user actually flips the chip
-    // away from what's showing right now. Comparing against the stored value
-    // instead made it misfire on every save and dump the user back to Home.
-    _lang = context.locale.languageCode;
     for (final c in [_name, _email, _phone, _city, _company, _bio]) {
       c.addListener(() => setState(() => _dirty = true));
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // context.locale depends on an InheritedWidget, which can't be read until the
+    // element is in the tree — initState is too early and throws. didChangeDependencies
+    // always runs before the first build, so _lang is still set before anything reads it.
+    if (!_langReady) {
+      _langReady = true;
+      // The app's currently active language, not the account's stored preference —
+      // those can disagree (e.g. switched devices, or it was never set), and _save()
+      // only needs the full app-rebuild flow when the user actually flips the chip
+      // away from what's showing right now. Comparing against the stored value
+      // instead made it misfire on every save and dump the user back to Home.
+      _lang = context.locale.languageCode;
     }
   }
 
