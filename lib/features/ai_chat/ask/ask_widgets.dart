@@ -285,8 +285,7 @@ class AskComposer extends StatelessWidget {
             ],
             _roundBtn(
               key: const Key('ask-send'),
-              // matchTextDirection on this icon already mirrors it for RTL.
-              icon: Icons.arrow_forward_rounded,
+              icon: Icons.arrow_upward_rounded,
               onTap: disabled || transcribing
                   ? null
                   : () => onSend(controller.text),
