@@ -1200,7 +1200,7 @@
     "q_anything": "Show me anything",
     "q_anything_text": "Anything — just show me what you have.",
     "exit_title": "Need more help?",
-    "exit_body": "If Jeeran AI didn't find exactly what you're after, our team is happy to help directly.",
+    "exit_body": "If Jeeran's AI assistant didn't find what you were looking for",
     "exit_wa_text": "Hello, I was asking Jeeran AI about \"{}\" and wanted to talk to someone directly.",
     "exit_wa_text_generic": "Hello, I'd like some help finding a property.",
     "exit_dismiss": "Not now",
