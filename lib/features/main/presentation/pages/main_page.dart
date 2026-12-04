@@ -171,11 +171,11 @@ class _MainPageState extends State<MainPage> {
       if (_tabs[index] == MainTab.explore) ExplorePage.scrollToTop.value++;
       return;
     }
-    // Offer a human the moment they leave Ask, but only once per app session and only once
-    // they've actually asked Jeeran AI something — not to someone who just glanced at the tab.
+    // Offer a human the moment they leave Ask, once per app session — whether or not they
+    // actually asked Jeeran AI anything.
     final leavingAsk = _tabs[_selectedIndex] == MainTab.ask && _tabs[index] != MainTab.ask;
     setState(() => _selectedIndex = index);
-    if (leavingAsk && !_askExitPromptShown && AskView.hasConversation.value) {
+    if (leavingAsk && !_askExitPromptShown) {
       _askExitPromptShown = true;
       showAskExitSheet(context, lastQuestion: AskView.lastQuestion.value);
     }
