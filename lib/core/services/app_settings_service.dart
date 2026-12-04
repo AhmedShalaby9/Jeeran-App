@@ -141,7 +141,7 @@ class AppSettingsService {
 
   /// Number used by every WhatsApp button, from the dashboard `whatsapp_number` setting.
   /// Falls back to the number shipped with the app when the API has none (or is unreachable).
-  static const _fallbackWhatsapp = '201155464666';
+  static const _fallbackWhatsapp = '201005464855';
 
   /// Digits only (no +, spaces or dashes), ready for `wa.me/<digits>`.
   String get whatsappDigits {
