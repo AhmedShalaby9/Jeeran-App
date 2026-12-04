@@ -45,7 +45,8 @@ class _HomePopupDialog extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(18, 28, 18, 18),
+              // no padding here: the HTML owns its own layout edge-to-edge (full-bleed
+              // header bands, etc.) — content authors add their own inner padding
               child: Html(
                 data: html,
                 style: {
