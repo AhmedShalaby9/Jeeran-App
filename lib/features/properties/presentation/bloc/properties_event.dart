@@ -9,10 +9,15 @@ abstract class PropertiesEvent extends Equatable {
 
 class FetchPropertiesEvent extends PropertiesEvent {
   final PropertyFilterParams params;
-  const FetchPropertiesEvent(this.params);
+
+  /// Refetches even if these are the same params already loaded — used after an edit,
+  /// approval or other change that the cached list wouldn't otherwise know to reflect.
+  final bool force;
+
+  const FetchPropertiesEvent(this.params, {this.force = false});
 
   @override
-  List<Object?> get props => [params];
+  List<Object?> get props => [params, force];
 }
 
 class LoadMorePropertiesEvent extends PropertiesEvent {

@@ -54,7 +54,7 @@ class _AdminPropertiesViewState extends State<_AdminPropertiesView>
     super.dispose();
   }
 
-  void _fetchForTab(int index) {
+  void _fetchForTab(int index, {bool force = false}) {
     final isApproved = index == 1; // tab 0 = pending, tab 1 = approved, tab 2 = rejected (both not approved)
     context.read<PropertiesBloc>().add(
           FetchPropertiesEvent(
@@ -62,12 +62,16 @@ class _AdminPropertiesViewState extends State<_AdminPropertiesView>
               isApproved: isApproved,
               perPage: 50,
             ),
+            force: force,
           ),
         );
   }
 
   void _refresh(BuildContext context) {
-    _fetchForTab(_tabController.index);
+    // force: an edit, approval or rejection may leave the tab's own filter params
+    // unchanged, so the bloc's "already loaded with these params" guard would
+    // otherwise skip the very refetch this call exists to make happen.
+    _fetchForTab(_tabController.index, force: true);
   }
 
   @override

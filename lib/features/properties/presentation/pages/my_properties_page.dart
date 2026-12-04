@@ -78,8 +78,8 @@ class _MyPropertiesViewState extends State<_MyPropertiesView>
     _fetch(_tabs[_tabController.index]);
   }
 
-  void _fetch(PropertyFilterParams params) {
-    context.read<MyPropertiesBloc>().add(FetchPropertiesEvent(params));
+  void _fetch(PropertyFilterParams params, {bool force = false}) {
+    context.read<MyPropertiesBloc>().add(FetchPropertiesEvent(params, force: force));
   }
 
   void _onScroll() {
@@ -175,7 +175,7 @@ class _MyPropertiesViewState extends State<_MyPropertiesView>
                     property: property,
                     remainingFeatured: remainingFeatured,
                     onFeaturedToggled: () =>
-                        _fetch(_tabs[_tabController.index]),
+                        _fetch(_tabs[_tabController.index], force: true),
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(

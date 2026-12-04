@@ -23,7 +23,8 @@ class PropertiesBloc extends Bloc<PropertiesEvent, PropertiesState> {
     Emitter<PropertiesState> emit,
   ) async {
     final currentState = state;
-    if (currentState is PropertiesLoaded &&
+    if (!event.force &&
+        currentState is PropertiesLoaded &&
         currentState.params == event.params) {
       return;
     }
