@@ -209,13 +209,20 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
     if (cleaned.isNotEmpty) await launchUrl(Uri(scheme: 'tel', path: cleaned));
   }
 
-  /// The first WhatsApp message, naming the unit: "Hello, I'm interested in Villa (MAR-00010). Could you give me more details?"
-  String _waText(PropertyPageData d) => 'prop.wa_primary'.tr(
-    args: [
-      d.title.pick(_ar),
-      if (d.referenceCode != null) ' (${d.referenceCode})' else '',
-    ],
-  );
+  /// The first WhatsApp message, naming the unit, its compound and developer, so
+  /// whoever receives it can find the exact listing (search matches those names):
+  /// "Hello, I'm interested in Villa (MAR-00010) — Marassi · Emaar Misr. Could you
+  /// give me more details?"
+  String _waText(PropertyPageData d) {
+    final ref = d.referenceCode != null ? ' (${d.referenceCode})' : '';
+    final place = [
+      d.compound?.name.pick(_ar),
+      d.developer?.name.pick(_ar),
+    ].whereType<String>().where((s) => s.isNotEmpty).join(' · ');
+    final subject =
+        '${d.title.pick(_ar)}$ref${place.isEmpty ? '' : ' — $place'}';
+    return 'prop.wa_primary'.tr(args: [subject]);
+  }
 
   Future<void> _whatsapp(String number, String text) async {
     final digits = number.replaceAll(RegExp(r'\D'), '');
