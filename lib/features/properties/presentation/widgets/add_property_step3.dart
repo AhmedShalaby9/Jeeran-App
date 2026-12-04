@@ -46,6 +46,7 @@ class _AddPropertyStep3State extends State<AddPropertyStep3> {
   ];
   static const _amenities = [
     ('sea_view', 'Sea view'),
+    ('lagoon_view', 'Lagoon view'),
     ('pool_view', 'Pool view'),
     ('private_garden', 'Private garden'),
     ('roof', 'Roof'),
@@ -53,6 +54,10 @@ class _AddPropertyStep3State extends State<AddPropertyStep3> {
     ('beach_access', 'Beach access'),
     ('corner_unit', 'Corner unit'),
     ('parking', 'Parking'),
+    ('street_view', 'Street view'),
+    ('wide_garden_view', 'Wide garden view'),
+    ('narrow_garden_view', 'Narrow garden view'),
+    ('lake_view', 'Lake view'),
   ];
 
   void _toggle(Set<String> set, String v) =>

@@ -572,6 +572,7 @@ class FactsTable extends StatelessWidget {
 
 IconData amenityIcon(String key) => switch (key) {
   'sea_view' => Icons.water_rounded,
+  'lagoon_view' => Icons.water_rounded,
   'pool_view' => Icons.pool_rounded,
   'private_garden' => Icons.yard_rounded,
   'roof' => Icons.roofing_rounded,
@@ -579,6 +580,10 @@ IconData amenityIcon(String key) => switch (key) {
   'beach_access' => Icons.beach_access_rounded,
   'corner_unit' => Icons.turn_right_rounded,
   'parking' => Icons.local_parking_rounded,
+  'street_view' => Icons.streetview_rounded,
+  'wide_garden_view' => Icons.yard_rounded,
+  'narrow_garden_view' => Icons.yard_rounded,
+  'lake_view' => Icons.water_rounded,
   _ => Icons.check_circle_outline_rounded,
 };
 

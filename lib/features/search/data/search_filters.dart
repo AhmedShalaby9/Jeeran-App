@@ -412,6 +412,7 @@ class SearchOptions {
   static const payments = ['cash', 'installments', 'mortgage'];
   static const amenities = [
     'sea_view',
+    'lagoon_view',
     'pool_view',
     'private_garden',
     'roof',
@@ -419,6 +420,10 @@ class SearchOptions {
     'beach_access',
     'corner_unit',
     'parking',
+    'street_view',
+    'wide_garden_view',
+    'narrow_garden_view',
+    'lake_view',
   ];
 
   /// Quick price bands in Browse: label key → (min, max).

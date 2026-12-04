@@ -162,6 +162,10 @@ class ListingDraft {
     'pool_view',
     'private_garden',
     'golf_view',
+    'street_view',
+    'wide_garden_view',
+    'narrow_garden_view',
+    'lake_view',
   ];
 
   double? get priceValue => double.tryParse(price.replaceAll(',', '').trim());
