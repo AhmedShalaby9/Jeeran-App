@@ -34,6 +34,14 @@ class AskView extends StatefulWidget {
   /// Asked as soon as the screen opens (a voice question).
   final String? initialQuestion;
   final int? voiceId;
+
+  /// Whether the signed-in person has actually asked something this session — read by
+  /// MainPage to decide whether leaving the Ask tab is worth offering a human instead.
+  static final ValueNotifier<bool> hasConversation = ValueNotifier(false);
+
+  /// The last thing they asked, for context on a "talk to someone" call request.
+  static final ValueNotifier<String?> lastQuestion = ValueNotifier(null);
+
   const AskView({
     super.key,
     this.embedded = true,
@@ -227,6 +235,8 @@ class _AskViewState extends State<AskView> {
       _lastQuestion = q;
       _input.clear();
     });
+    AskView.hasConversation.value = true;
+    AskView.lastQuestion.value = q;
     _toBottom();
     try {
       if (_sessionId == null) {

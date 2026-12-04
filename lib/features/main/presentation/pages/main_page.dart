@@ -10,6 +10,7 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/device_id.dart';
 import '../../../../core/widgets/double_back_exit.dart';
 import '../../../../core/widgets/jv2.dart';
+import '../../../ai_chat/ask/ask_exit_sheet.dart';
 import '../../../ai_chat/ask/ask_view.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
@@ -58,6 +59,7 @@ class _MainPageState extends State<MainPage> {
   late List<MainTab> _tabs;
   late List<Widget> _pages;
   int _selectedIndex = 0;
+  bool _askExitPromptShown = false;
   final _searchResetNotifier = ValueNotifier<bool>(false);
   StreamSubscription<Map<String, dynamic>>? _fcmTapSub;
   StreamSubscription<Map<String, dynamic>>? _fcmFgSub;
@@ -169,7 +171,14 @@ class _MainPageState extends State<MainPage> {
       if (_tabs[index] == MainTab.explore) ExplorePage.scrollToTop.value++;
       return;
     }
+    // Offer a human the moment they leave Ask, but only once per app session and only once
+    // they've actually asked Jeeran AI something — not to someone who just glanced at the tab.
+    final leavingAsk = _tabs[_selectedIndex] == MainTab.ask && _tabs[index] != MainTab.ask;
     setState(() => _selectedIndex = index);
+    if (leavingAsk && !_askExitPromptShown && AskView.hasConversation.value) {
+      _askExitPromptShown = true;
+      showAskExitSheet(context, lastQuestion: AskView.lastQuestion.value);
+    }
     if (_tabs[index] == MainTab.saved)
       SavedPage.reload.value++; // always show fresh prices
     _searchResetNotifier.value = !_searchResetNotifier.value;
