@@ -209,18 +209,26 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
     if (cleaned.isNotEmpty) await launchUrl(Uri(scheme: 'tel', path: cleaned));
   }
 
-  /// The first WhatsApp message, naming the unit, its compound and developer, so
-  /// whoever receives it can find the exact listing (search matches those names):
-  /// "Hello, I'm interested in Villa (MAR-00010) — Marassi · Emaar Misr. Could you
-  /// give me more details?"
+  /// The first WhatsApp message, naming the unit, its compound/developer and its
+  /// price/size, so whoever receives it can find the exact listing (search matches
+  /// the compound and developer names): "Hello, I'm interested in Villa
+  /// (MAR-00010) — Marassi · Emaar Misr — EGP 18,030,440 · 165 m². Could you give
+  /// me more details?"
   String _waText(PropertyPageData d) {
     final ref = d.referenceCode != null ? ' (${d.referenceCode})' : '';
     final place = [
       d.compound?.name.pick(_ar),
       d.developer?.name.pick(_ar),
     ].whereType<String>().where((s) => s.isNotEmpty).join(' · ');
-    final subject =
-        '${d.title.pick(_ar)}$ref${place.isEmpty ? '' : ' — $place'}';
+    final facts = [
+      if (d.price != null) '${'unit.egp'.tr()} ${fmtFull(d.price!)}',
+      if (d.size != null) 'prop.sqm_unit'.tr(args: ['${d.size!.round()}']),
+    ].join(' · ');
+    final subject = [
+      '${d.title.pick(_ar)}$ref',
+      if (place.isNotEmpty) place,
+      if (facts.isNotEmpty) facts,
+    ].join(' — ');
     return 'prop.wa_primary'.tr(args: [subject]);
   }
 
