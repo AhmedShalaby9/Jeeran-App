@@ -207,7 +207,13 @@ class _AskExitSheetState extends State<_AskExitSheet> {
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text(
                       'concierge.exit_dismiss'.tr(),
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: JV2.inkMute),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: JV2.navy,
+                        decoration: TextDecoration.underline,
+                        decorationColor: JV2.navy,
+                      ),
                     ),
                   ),
                 ),
