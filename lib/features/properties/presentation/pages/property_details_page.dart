@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_endpoints.dart';
+import '../../../../core/services/jeeran_meta.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/jv2.dart';
 import '../../../ai_chat/scoped/ask_context.dart';
@@ -85,6 +86,7 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
           _data = PropertyPageData.fromJson(raw);
           _saved = _saved || _data!.isFavorited;
         });
+        JeeranMeta.instance.viewed();
       }
     } catch (_) {
       if (mounted) setState(() => _failed = true);
@@ -206,7 +208,10 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
 
   Future<void> _call(String number) async {
     final cleaned = number.replaceAll(RegExp(r'[^\d+]'), '');
-    if (cleaned.isNotEmpty) await launchUrl(Uri(scheme: 'tel', path: cleaned));
+    if (cleaned.isNotEmpty) {
+      await launchUrl(Uri(scheme: 'tel', path: cleaned));
+      JeeranMeta.instance.contacted();
+    }
   }
 
   /// The first WhatsApp message, naming the unit, its compound/developer and its
@@ -241,6 +246,7 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
         ),
         mode: LaunchMode.externalApplication,
       );
+      JeeranMeta.instance.contacted();
     }
   }
 

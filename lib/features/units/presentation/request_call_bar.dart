@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/di/injection_container.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_endpoints.dart';
+import '../../../core/services/jeeran_meta.dart';
 import '../../../core/storage/app_storage.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/widgets/app_snackbar.dart';
@@ -97,6 +98,7 @@ class _RequestCallBarState extends State<RequestCallBar> {
         _busy = false;
         _sent = true;
       });
+      JeeranMeta.instance.contacted();
       AppSnackbar.show(context, message: 'unit.call_sent'.tr(), icon: Icons.check_circle_rounded, iconColor: JV2.success);
     } catch (_) {
       if (!mounted) return;
@@ -116,6 +118,7 @@ class _RequestCallBarState extends State<RequestCallBar> {
       Uri.parse('https://wa.me/$digits${text.isEmpty ? '' : '?text=${Uri.encodeComponent(text)}'}'),
       mode: LaunchMode.externalApplication,
     );
+    JeeranMeta.instance.contacted();
   }
 
   Future<CallerPhone> _loadPhone() async {

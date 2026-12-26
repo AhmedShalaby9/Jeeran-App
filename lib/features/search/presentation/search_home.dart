@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/di/injection_container.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/services/jeeran_meta.dart';
 import '../../../core/utils/format_utils.dart';
 import '../../../core/widgets/jv2.dart';
 import '../../ai_chat/ask/ask_view.dart';
@@ -185,6 +186,7 @@ class _SearchHomeState extends State<SearchHome> {
     });
     if (_scroll.hasClients) _scroll.jumpTo(0);
     if (toResults && remember) RecentSearches.add(next);
+    if (toResults) JeeranMeta.instance.searched();
     _reload();
   }
 
