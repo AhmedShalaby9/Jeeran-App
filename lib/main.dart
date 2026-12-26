@@ -1,3 +1,5 @@
+import 'core/services/jeeran_meta.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -23,6 +25,12 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   AppConfig.setEnvironment(AppEnvironment.production);
   await AppStorage.init();
+  if (kDebugMode && const bool.fromEnvironment('JEERAN_META_TEST_CONSENT')) {
+    // Opted-in internal test devices only — bypasses the real consent switch.
+    await JeeranMeta.instance.setAllowed(true);
+  } else {
+    await JeeranMeta.instance.setAllowed(AppStorage.marketingConsent);
+  }
   if (AppStorage.isLoggedIn && AppStorage.userId != null) {
     Sentry.configureScope(
       (scope) => scope.setUser(SentryUser(id: '${AppStorage.userId}')),

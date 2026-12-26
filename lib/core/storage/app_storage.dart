@@ -11,6 +11,7 @@ class AppStorage {
   static const String _keyLanguage = 'language';
   static const String _keyLastFcmToken = 'last_fcm_token';
   static const String _keyInstallDeviceId = 'install_device_id';
+  static const String _keyMarketingConsent = 'marketing_consent';
 
   static Future<void> init() async {
     await Hive.initFlutter();
@@ -18,6 +19,14 @@ class AppStorage {
   }
 
   static Box get _box => Hive.box(_boxName);
+
+  /// Opt-in for ad-measurement tracking (Meta App Events). Off until the person switches it on
+  /// in Notification Settings — JeeranMeta reads this at launch and whenever it changes.
+  static bool get marketingConsent =>
+      _box.get(_keyMarketingConsent, defaultValue: false) as bool;
+
+  static Future<void> setMarketingConsent(bool value) =>
+      _box.put(_keyMarketingConsent, value);
 
   // Onboarding
   static bool get isFirstTimeUser =>

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/services/jeeran_meta.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -331,6 +332,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
           if (state is AuthProfileStep1Completed) {
             setState(() => _step = 2);
           } else if (state is AuthProfileCompleted) {
+            JeeranMeta.instance.registered();
             _goToDone();
           } else if (state is AuthError) {
             ScaffoldMessenger.of(

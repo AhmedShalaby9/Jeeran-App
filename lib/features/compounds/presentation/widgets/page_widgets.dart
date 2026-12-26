@@ -107,7 +107,8 @@ class PageTabs extends StatelessWidget {
   final List<String> labels;
   final int index;
   final ValueChanged<int> onChanged;
-  final List<int?>? counts; // a small number beside a label (units in the Primary / Resale tabs)
+  final List<int?>?
+  counts; // a small number beside a label (units in the Primary / Resale tabs)
   const PageTabs({
     super.key,
     required this.labels,
@@ -157,7 +158,9 @@ class PageTabs extends StatelessWidget {
                           ),
                         ),
                       ),
-                      if (counts != null && i < counts!.length && counts![i] != null) ...[
+                      if (counts != null &&
+                          i < counts!.length &&
+                          counts![i] != null) ...[
                         const SizedBox(width: 6),
                         Container(
                           key: Key('tab-count-$i'),

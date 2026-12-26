@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Jeeran</string>
+    <string name="facebook_app_id" translatable="false">909735494894550</string>
+    <string name="facebook_client_token" translatable="false">d789d009313352211f5a7ae7d66ba4f9</string>
 </resources>

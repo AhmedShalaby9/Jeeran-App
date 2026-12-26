@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/network/api_client.dart';
+import '../../../../core/services/jeeran_meta.dart';
+import '../../../../core/storage/app_storage.dart';
 import '../../../../core/widgets/jv2.dart';
 import '../../../compounds/presentation/pages/compound_page.dart';
 import '../../../developers/presentation/pages/developer_page.dart';
@@ -34,6 +36,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
   NotifSettings? _s;
   bool _failed = false;
   bool _started = false;
+  bool _marketingConsent = AppStorage.marketingConsent;
 
   @override
   void didChangeDependencies() {
@@ -112,6 +115,13 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
           : _s!.copyWith(developers: swap(_s!.developers)),
       () => _api.setPlaceAlerts(p.kind, p.id, next.alertsOn),
     );
+  }
+
+  Future<void> _toggleMarketing() async {
+    final next = !_marketingConsent;
+    setState(() => _marketingConsent = next);
+    await AppStorage.setMarketingConsent(next);
+    await JeeranMeta.instance.setAllowed(next);
   }
 
   void _setAll(bool on) => _optimistic(
@@ -264,6 +274,20 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
                 locked: s.categories[i].locked,
                 onTap: () => _toggleCategory(s.categories[i]),
               ),
+          ],
+        ),
+        const SizedBox(height: 22),
+        _Section(
+          title: 'notif.s_privacy'.tr(),
+          children: [
+            _CategoryRow(
+              first: true,
+              label: 'notif.cat_marketing'.tr(),
+              note: 'notif.n_marketing'.tr(),
+              on: _marketingConsent,
+              locked: false,
+              onTap: _toggleMarketing,
+            ),
           ],
         ),
         if (_alerts.isNotEmpty) ...[

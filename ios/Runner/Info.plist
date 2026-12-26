@@ -18,6 +18,12 @@
 				<string>com.googleusercontent.apps.844365789676-09gv14011brhrvj26m9m8ikc0p48ide2</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb909735494894550</string>
+			</array>
+		</dict>
 	</array>
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<false/>
@@ -93,5 +99,19 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
+	<key>FacebookAppID</key>
+	<string>909735494894550</string>
+	<key>FacebookClientToken</key>
+	<string>d789d009313352211f5a7ae7d66ba4f9</string>
+	<key>FacebookDisplayName</key>
+	<string>Jeeran</string>
+	<key>FacebookAutoInitEnabled</key>
+	<false/>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
+	<key>FBSDKAutoLogMetaDataEnabled</key>
+	<false/>
 </dict>
 </plist>
