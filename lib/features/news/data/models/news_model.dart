@@ -35,7 +35,8 @@ class NewsModel extends News {
       titleEn: json['title_en'] as String? ?? '',
       contentAr: json['content_ar'] as String? ?? '',
       contentEn: json['content_en'] as String? ?? '',
-      compoundId: json['compound_id'] as int?,
+      // some responses still use the older name, `project`, for a compound
+      compoundId: (json['compound_id'] ?? json['project_id']) as int?,
       developerId: json['developer_id'] as int?,
     );
   }

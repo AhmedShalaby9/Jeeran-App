@@ -53,7 +53,7 @@ class NewsItem {
           ? raw.whereType<String>().where((u) => u.startsWith('http')).toList()
           : const [],
       publishedAt: DateTime.tryParse(j['published_at'] as String? ?? ''),
-      compound: NewsLinkedEntity.fromJson(j['compound'] as Map<String, dynamic>?),
+      compound: NewsLinkedEntity.fromJson((j['compound'] ?? j['project']) as Map<String, dynamic>?),
       developer: NewsLinkedEntity.fromJson(j['developer'] as Map<String, dynamic>?),
     );
   }

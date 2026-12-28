@@ -35,7 +35,7 @@ class _AdminNewsListPageState extends State<AdminNewsListPage> {
   }
 
   Future<List<News>> _load() async {
-    final res = await sl<ApiClient>().get(ApiEndpoints.news, queryParams: {'active': 'all', 'limit': 100});
+    final res = await sl<ApiClient>().get(ApiEndpoints.news, queryParams: {'active': 'all', 'limit': 100}, headers: ApiClient.apiV2);
     final d = res.data['data'];
     return [for (final m in (d is List ? d : const []).whereType<Map<String, dynamic>>()) NewsModel.fromJson(m)];
   }
@@ -75,7 +75,7 @@ class _AdminNewsListPageState extends State<AdminNewsListPage> {
         _items = [
           for (final x in _items!)
             if (x.id == n.id)
-              NewsModel(id: x.id, title: x.title, content: x.content, media: x.media, isActive: value, publishedAt: x.publishedAt, publishedBy: x.publishedBy, titleAr: x.titleAr, titleEn: x.titleEn, contentAr: x.contentAr, contentEn: x.contentEn)
+              NewsModel(id: x.id, title: x.title, content: x.content, media: x.media, isActive: value, publishedAt: x.publishedAt, publishedBy: x.publishedBy, titleAr: x.titleAr, titleEn: x.titleEn, contentAr: x.contentAr, contentEn: x.contentEn, compoundId: x.compoundId, developerId: x.developerId)
             else
               x,
         ];

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -52,6 +53,7 @@ class _AdminPropertyEditPageState extends State<AdminPropertyEditPage> {
   void initState() {
     super.initState();
     final p = widget.property;
+    if (kDebugMode) _printProperty(p);
     _propertyType = PropertyType.fromKey(p.propertyType);
     _propertyStatus = PropertyStatus.fromKey(p.propertyStatus);
     _propertyState = PropertyState.fromKey(p.state);
@@ -73,6 +75,70 @@ class _AdminPropertyEditPageState extends State<AdminPropertyEditPage> {
     _agentMobileCtrl = TextEditingController(text: p.agentMobile ?? '');
     _agentWhatsappCtrl = TextEditingController(text: p.agentWhatsapp ?? '');
     _agentEmailCtrl = TextEditingController(text: p.agentEmail ?? '');
+  }
+
+  /// Debug only: dumps everything the model being edited holds.
+  void _printProperty(Property p) {
+    // One call per field, so long content doesn't get the rest cut off.
+    for (final line in [
+      'id: ${p.id}',
+      'legacyId: ${p.legacyId}',
+      'legacyCode: ${p.legacyCode}',
+      'titleAr: ${p.titleAr}',
+      'titleEn: ${p.titleEn}',
+      'slug: ${p.slug}',
+      'contentAr: ${p.contentAr}',
+      'contentEn: ${p.contentEn}',
+      'contentHtml: ${p.contentHtml}',
+      'propertyType: ${p.propertyType}',
+      'propertyStatus: ${p.propertyStatus}',
+      'price: ${p.price}',
+      'size: ${p.size}',
+      'bedrooms: ${p.bedrooms}',
+      'bathrooms: ${p.bathrooms}',
+      'country: ${p.country}',
+      'state: ${p.state}',
+      'projectId: ${p.projectId}',
+      'images: ${p.images}',
+      'coverIsAi: ${p.coverIsAi}',
+      'videoUrl: ${p.videoUrl}',
+      'isFeatured: ${p.isFeatured}',
+      'isActive: ${p.isActive}',
+      'isApproved: ${p.isApproved}',
+      'rejectionReason: ${p.rejectionReason}',
+      'soldAt: ${p.soldAt}',
+      'isFavorited: ${p.isFavorited}',
+      'publishedAt: ${p.publishedAt}',
+      'viewsCount: ${p.viewsCount}',
+      'agentName: ${p.agentName}',
+      'agentMobile: ${p.agentMobile}',
+      'agentWhatsapp: ${p.agentWhatsapp}',
+      'agentEmail: ${p.agentEmail}',
+      'agentPicture: ${p.agentPicture}',
+      'createdBy: ${p.createdBy}',
+      'createdAt: ${p.createdAt}',
+      'updatedAt: ${p.updatedAt}',
+      'project: ${p.project}',
+      'listingType: ${p.listingType}',
+      'priceMin: ${p.priceMin}',
+      'priceMax: ${p.priceMax}',
+      'sizeMin: ${p.sizeMin}',
+      'sizeMax: ${p.sizeMax}',
+      'deliveryDate: ${p.deliveryDate}',
+      'finishing: ${p.finishing}',
+      'isLaunch: ${p.isLaunch}',
+      'hasOffer: ${p.hasOffer}',
+      'offerDiscountPercent: ${p.offerDiscountPercent}',
+      'downPaymentPercent: ${p.downPaymentPercent}',
+      'installmentYears: ${p.installmentYears}',
+      'paymentPlans: ${p.paymentPlans}',
+      'floorPlans: ${p.floorPlans}',
+      'buildingEn: ${p.buildingEn}',
+      'buildingAr: ${p.buildingAr}',
+      'sourceDate: ${p.sourceDate}',
+    ]) {
+      debugPrint('[EditProperty] $line');
+    }
   }
 
   @override

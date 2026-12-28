@@ -168,6 +168,13 @@ class _AdminPropertyDetailPageState extends State<AdminPropertyDetailPage> {
     );
   }
 
+  /// The compound's name in the app language, else whichever one is filled.
+  String _compoundName(BuildContext context) {
+    final c = _property.project!;
+    final ar = context.locale.languageCode == 'ar';
+    return (ar && c.nameAr.isNotEmpty) || c.nameEn.isEmpty ? c.nameAr : c.nameEn;
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<PropertiesBloc, PropertiesState>(
@@ -357,6 +364,15 @@ class _AdminPropertyDetailPageState extends State<AdminPropertyDetailPage> {
                             _property.state!),
                     ]),
                     const SizedBox(height: 12),
+
+                    // Compound — the API returns it under `project`
+                    if (_property.project != null) ...[
+                      _SectionHeader('prop.compound'.tr()),
+                      _InfoCard(children: [
+                        _InfoRow('prop.compound'.tr(), _compoundName(context)),
+                      ]),
+                      const SizedBox(height: 12),
+                    ],
 
                     // Description
                     if (_property.contentAr != null ||

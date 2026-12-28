@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -58,6 +59,7 @@ class _AdminNewsFormPageState extends State<AdminNewsFormPage> {
   @override
   void initState() {
     super.initState();
+    if (kDebugMode) _printNews();
     _titleArCtrl = TextEditingController(text: widget.news?.titleAr ?? '');
     _titleEnCtrl = TextEditingController(text: widget.news?.titleEn ?? '');
     _contentArCtrl = TextEditingController(text: widget.news?.contentAr ?? '');
@@ -68,6 +70,30 @@ class _AdminNewsFormPageState extends State<AdminNewsFormPage> {
     _compoundId = widget.news?.compoundId;
     _developerId = widget.news?.developerId;
     _resolveLinkedNames();
+  }
+
+  /// Debug only: dumps everything the model being edited holds.
+  void _printNews() {
+    final n = widget.news;
+    if (n == null) return;
+    // One call per field, so long content doesn't get the rest cut off.
+    for (final line in [
+      'id: ${n.id}',
+      'title: ${n.title}',
+      'titleAr: ${n.titleAr}',
+      'titleEn: ${n.titleEn}',
+      'content: ${n.content}',
+      'contentAr: ${n.contentAr}',
+      'contentEn: ${n.contentEn}',
+      'media: ${n.media}',
+      'isActive: ${n.isActive}',
+      'publishedAt: ${n.publishedAt}',
+      'publishedBy: ${n.publishedBy}',
+      'compoundId: ${n.compoundId}',
+      'developerId: ${n.developerId}',
+    ]) {
+      debugPrint('[EditNews] $line');
+    }
   }
 
   /// The form only stores ids — look the names up once for display.
