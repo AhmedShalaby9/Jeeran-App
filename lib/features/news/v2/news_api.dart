@@ -102,6 +102,7 @@ class NewsApi {
         if (compoundId != null) 'compound_id': compoundId,
         if (developerId != null) 'developer_id': developerId,
       },
+      headers: ApiClient.apiV2,
     );
     final rows = (res.data['data'] as List?) ?? const [];
     return rows
@@ -111,7 +112,7 @@ class NewsApi {
   }
 
   Future<NewsItem> byId(int id) async {
-    final res = await client.get('/news/$id');
+    final res = await client.get('/news/$id', headers: ApiClient.apiV2);
     return NewsItem.fromJson(res.data['data'] as Map<String, dynamic>);
   }
 }
