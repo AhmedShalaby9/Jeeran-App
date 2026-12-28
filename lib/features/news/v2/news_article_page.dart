@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../../../core/di/injection_container.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/widgets/jv2.dart';
+import '../../compounds/presentation/pages/compound_page.dart';
+import '../../developers/presentation/pages/developer_page.dart';
 import '../../explore/presentation/widgets/explore_widgets.dart';
 import '../presentation/pages/news_details_page.dart' show NewsVideoPage;
 import 'news_api.dart';
@@ -189,6 +191,43 @@ class _NewsArticlePageState extends State<NewsArticlePage> {
                         ),
                       ),
                     ),
+                    if (a.compound != null || a.developer != null) ...[
+                      const SizedBox(height: 14),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          if (a.compound != null)
+                            _LinkChip(
+                              icon: Icons.apartment_rounded,
+                              label: a.compound!.name,
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => CompoundPage(
+                                    compoundId: a.compound!.id,
+                                    name: a.compound!.name,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          if (a.developer != null)
+                            _LinkChip(
+                              icon: Icons.business_rounded,
+                              label: a.developer!.name,
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => DeveloperPage(
+                                    developerId: a.developer!.id,
+                                    name: a.developer!.name,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
                     const SizedBox(height: 18),
                     for (final p in a.paragraphs)
                       Padding(
@@ -335,6 +374,50 @@ class _NewsArticlePageState extends State<NewsArticlePage> {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Tappable "About this compound/developer" pill under the article title.
+class _LinkChip extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  const _LinkChip({required this.icon, required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: JV2.surface,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: JV2.line),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 15, color: JV2.goldHi),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: JV2.ink,
+                ),
+              ),
+              const SizedBox(width: 3),
+              const Icon(Icons.chevron_right_rounded, size: 15, color: JV2.inkMute),
+            ],
+          ),
+        ),
       ),
     );
   }

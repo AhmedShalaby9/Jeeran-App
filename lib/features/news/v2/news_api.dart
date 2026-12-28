@@ -1,5 +1,27 @@
 import '../../../core/network/api_client.dart';
 
+/// What a story is tied to — "About" chip on the article, opens that compound/developer page.
+class NewsLinkedEntity {
+  final int id;
+  final String name;
+  final String? image;
+
+  const NewsLinkedEntity({required this.id, required this.name, this.image});
+
+  static NewsLinkedEntity? fromJson(Map<String, dynamic>? j) {
+    if (j == null) return null;
+    final name = (j['name_en'] as String?)?.isNotEmpty == true
+        ? j['name_en'] as String
+        : (j['name_ar'] as String?)?.trim();
+    if (name == null || name.isEmpty) return null;
+    return NewsLinkedEntity(
+      id: (j['id'] as num).toInt(),
+      name: name,
+      image: (j['main_image'] ?? j['logo']) as String?,
+    );
+  }
+}
+
 /// One story as the v2 screens read it: title, text, media (images and videos), date.
 class NewsItem {
   final int id;
@@ -7,6 +29,8 @@ class NewsItem {
   final String body; // full text on the article, a short excerpt in lists
   final List<String> media;
   final DateTime? publishedAt;
+  final NewsLinkedEntity? compound;
+  final NewsLinkedEntity? developer;
 
   const NewsItem({
     required this.id,
@@ -14,6 +38,8 @@ class NewsItem {
     required this.body,
     required this.media,
     required this.publishedAt,
+    this.compound,
+    this.developer,
   });
 
   factory NewsItem.fromJson(Map<String, dynamic> j) {
@@ -27,6 +53,8 @@ class NewsItem {
           ? raw.whereType<String>().where((u) => u.startsWith('http')).toList()
           : const [],
       publishedAt: DateTime.tryParse(j['published_at'] as String? ?? ''),
+      compound: NewsLinkedEntity.fromJson(j['compound'] as Map<String, dynamic>?),
+      developer: NewsLinkedEntity.fromJson(j['developer'] as Map<String, dynamic>?),
     );
   }
 
