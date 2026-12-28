@@ -19,7 +19,7 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   @override
   Future<List<NewsModel>> getNews() async {
     try {
-      final response = await apiClient.get(ApiEndpoints.news);
+      final response = await apiClient.get(ApiEndpoints.news, headers: ApiClient.apiV2);
       if (response.statusCode == 200) {
         final body = response.data as Map<String, dynamic>;
         final data = body['data'] as List;
@@ -39,7 +39,7 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   @override
   Future<void> createNews(Map<String, dynamic> body) async {
     try {
-      final response = await apiClient.post(ApiEndpoints.news, data: body);
+      final response = await apiClient.post(ApiEndpoints.news, data: body, headers: ApiClient.apiV2);
       if (response.statusCode == 200 || response.statusCode == 201) return;
       throw ServerException();
     } on ServerException {
@@ -52,7 +52,7 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   @override
   Future<void> updateNews(int id, Map<String, dynamic> body) async {
     try {
-      final response = await apiClient.put(ApiEndpoints.newsById(id), data: body);
+      final response = await apiClient.putWithHeaders(ApiEndpoints.newsById(id), data: body, headers: ApiClient.apiV2);
       if (response.statusCode == 200) return;
       throw ServerException();
     } on ServerException {
