@@ -20,10 +20,13 @@ class AppStorage {
 
   static Box get _box => Hive.box(_boxName);
 
-  /// Opt-in for ad-measurement tracking (Meta App Events). Off until the person switches it on
-  /// in Notification Settings — JeeranMeta reads this at launch and whenever it changes.
-  static bool get marketingConsent =>
-      _box.get(_keyMarketingConsent, defaultValue: false) as bool;
+  /// Opt-in for ad-measurement tracking (Meta App Events). Off until the person agrees, on the
+  /// consent screen or in Notification Settings. See AdConsent.
+  static bool get marketingConsent => marketingConsentChoice ?? false;
+
+  /// The answer itself; null while the person has never been asked.
+  static bool? get marketingConsentChoice =>
+      _box.get(_keyMarketingConsent) as bool?;
 
   static Future<void> setMarketingConsent(bool value) =>
       _box.put(_keyMarketingConsent, value);

@@ -1,3 +1,4 @@
+import 'core/services/ad_consent.dart';
 import 'core/services/jeeran_meta.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'dart:io';
@@ -29,7 +30,7 @@ void main() async {
     // Opted-in internal test devices only — bypasses the real consent switch.
     await JeeranMeta.instance.setAllowed(true);
   } else {
-    await JeeranMeta.instance.setAllowed(AppStorage.marketingConsent);
+    await JeeranMeta.instance.setAllowed(await AdConsent.isAllowed());
   }
   if (AppStorage.isLoggedIn && AppStorage.userId != null) {
     Sentry.configureScope(

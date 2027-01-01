@@ -188,6 +188,17 @@
     "approval_note": "Our team will review your account and activate it shortly. You'll receive a notification as soon as you're approved.",
     "got_it": "Got it"
   },
+  "ad_consent": {
+    "eyebrow": "Your choice",
+    "title": "May we measure\nour ads?",
+    "body": "If you agree, Jeeran tells Meta (Facebook and Instagram) that the app was installed and when you sign up, search, view a property or contact a seller, together with your phone's advertising ID. We use this to see which of our ads work. We don't send your name, phone number or messages.",
+    "change": "You can change this at any time in Notification Settings.",
+    "allow": "Allow",
+    "continue": "Continue",
+    "not_now": "Not now",
+    "blocked": "Tracking is off for Jeeran in your phone's settings.",
+    "open_settings": "Settings"
+  },
   "onboarding": {
     "welcome_title": "Welcome to Jeeran",
     "welcome_desc": "Discover your perfect property with our comprehensive real estate platform",
@@ -1177,7 +1188,7 @@
     "n_ai": "When a generated ad is ready",
     "s_privacy": "Privacy",
     "cat_marketing": "Ads measurement",
-    "n_marketing": "Helps us measure how our ads perform. No personal data is shared.",
+    "n_marketing": "Shares app activity and your advertising ID with Meta so we can see which ads work.",
     "always": "Always",
     "off_all": "Turn off all place alerts",
     "on_all": "Turn on all place alerts",
