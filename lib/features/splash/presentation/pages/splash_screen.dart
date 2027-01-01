@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/debug/network_inspector.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/network/api_client.dart';
+import '../../../../core/services/ad_consent.dart';
 import '../../../../core/services/app_settings_service.dart';
 import '../../../../core/services/app_update_service.dart';
 import '../../../../core/storage/app_storage.dart';
@@ -16,6 +17,7 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/widgets/jv2.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../../auth/presentation/pages/login_page.dart';
+import '../../../consent/ad_consent_page.dart';
 import '../../../main/presentation/pages/main_page.dart';
 import '../../../onboarding/presentation/pages/onboarding_screen.dart';
 
@@ -153,6 +155,11 @@ class _SplashScreenState extends State<SplashScreen>
       // Any unexpected error must not block navigation.
     }
 
+    var askConsent = false;
+    try {
+      askConsent = await AdConsent.shouldAsk();
+    } catch (_) {}
+
     if (!mounted) return;
     await _fadeController.forward();
     if (!mounted) return;
@@ -160,18 +167,21 @@ class _SplashScreenState extends State<SplashScreen>
     Navigator.pushReplacement(
       context,
       PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) {
-          if (!AppStorage.isLoggedIn && AppStorage.isFirstTimeUser) {
-            return const OnboardingScreen();
-          }
-          if (!AppStorage.isLoggedIn) return const LoginPage();
-          return const MainPage();
-        },
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            askConsent ? const AdConsentPage(next: _home) : _home(context),
         transitionsBuilder: (context, animation, secondaryAnimation, child) =>
             child,
         transitionDuration: Duration.zero,
       ),
     );
+  }
+
+  static Widget _home(BuildContext _) {
+    if (!AppStorage.isLoggedIn && AppStorage.isFirstTimeUser) {
+      return const OnboardingScreen();
+    }
+    if (!AppStorage.isLoggedIn) return const LoginPage();
+    return const MainPage();
   }
 
   void _showForceUpdateSheet(String? storeUrl) {

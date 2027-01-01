@@ -1,3 +1,4 @@
 /* The name under the app icon */
 "CFBundleDisplayName" = "چييران";
 "CFBundleName" = "چييران";
+"NSUserTrackingUsageDescription" = "يستخدم چييران ذلك لمعرفة أي إعلاناته على فيسبوك وإنستجرام تجلب الناس إلى التطبيق.";

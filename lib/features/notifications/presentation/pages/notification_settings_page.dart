@@ -1,8 +1,12 @@
+import 'dart:async';
+
+import 'package:app_settings/app_settings.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/network/api_client.dart';
+import '../../../../core/services/ad_consent.dart';
 import '../../../../core/services/jeeran_meta.dart';
 import '../../../../core/storage/app_storage.dart';
 import '../../../../core/widgets/jv2.dart';
@@ -37,6 +41,17 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
   bool _failed = false;
   bool _started = false;
   bool _marketingConsent = AppStorage.marketingConsent;
+
+  @override
+  void initState() {
+    super.initState();
+    // Tracking may have been turned off in iPhone Settings since the last yes.
+    AdConsent.isAllowed().then((on) {
+      if (mounted && on != _marketingConsent) {
+        setState(() => _marketingConsent = on);
+      }
+    });
+  }
 
   @override
   void didChangeDependencies() {
@@ -120,8 +135,29 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
   Future<void> _toggleMarketing() async {
     final next = !_marketingConsent;
     setState(() => _marketingConsent = next);
-    await AppStorage.setMarketingConsent(next);
-    await JeeranMeta.instance.setAllowed(next);
+    var allowed = false;
+    try {
+      if (next) {
+        allowed = await AdConsent.accept();
+      } else {
+        await AdConsent.decline();
+      }
+    } catch (_) {}
+    unawaited(JeeranMeta.instance.setAllowed(allowed));
+    if (!mounted) return;
+    setState(() => _marketingConsent = allowed);
+    if (next && !allowed) {
+      // Apple only ever asks once; after a no, the switch lives in iPhone Settings.
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('ad_consent.blocked'.tr()),
+          action: SnackBarAction(
+            label: 'ad_consent.open_settings'.tr(),
+            onPressed: () => AppSettings.openAppSettings(),
+          ),
+        ),
+      );
+    }
   }
 
   void _setAll(bool on) => _optimistic(
